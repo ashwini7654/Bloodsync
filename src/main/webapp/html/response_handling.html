@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notification | BloodSync</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--bg-color);
+      }
+
+      .form-wrapper {
+        flex: 1 0 auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 50px 20px;
+        min-height: calc(100vh - 140px);
+        width: 100%;
+      }
+
+      .response-card {
+        background: var(--surface-color);
+        padding: 50px 40px;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card);
+        border: 1px solid var(--border-color);
+        max-width: 520px;
+        width: 100%;
+        text-align: center;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .icon-circle {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+        margin-bottom: 24px;
+        animation: scale-up 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      }
+
+      .icon-success {
+        background: #d4edda;
+        color: #2b9348;
+        box-shadow: 0 0 25px rgba(43, 147, 72, 0.25);
+      }
+
+      .icon-error {
+        background: #f8d7da;
+        color: var(--primary-color);
+        box-shadow: var(--shadow-glow);
+      }
+
+      @keyframes scale-up {
+        0% { transform: scale(0.5); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+
+      .response-title {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        margin-bottom: 12px;
+      }
+
+      .response-title.success {
+        color: #2b9348;
+      }
+
+      .response-title.error {
+        color: var(--primary-color);
+      }
+
+      .response-msg {
+        font-size: 1.05rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        margin-bottom: 24px;
+      }
+
+      .response-badges {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+      }
+
+      .response-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+      }
+
+      .response-actions .btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="Home.html" class="brand-container">
+        <div class="brand-icon">🩸</div>
+        <h1>BloodSync</h1>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="Home.html">Home</a></li>
+          <li><a href="donor_register.html">Become a Donor</a></li>
+          <li><a href="hospital_request.html">Request Blood</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="form-wrapper">
+      <div class="response-card">
+        <div id="iconContainer" class="icon-circle icon-success">🎉</div>
+        <h2 id="resTitle" class="response-title success">Registration Successful!</h2>
+        <p id="resMsg" class="response-msg">Thank you for registering as a blood donor. Your contribution helps save lives in critical situations!</p>
+        
+        <div id="resBadges" class="response-badges">
+          <span class="badge badge-success">✓ Verified Submission</span>
+          <span class="badge badge-info">❤️ Hero Donor</span>
+        </div>
+
+        <div class="response-actions" id="resActions">
+          <a href="Home.html" class="btn">Return to Home 🏠</a>
+          <a href="donor_register.html" class="btn btn-secondary">Register Another Donor 🩸</a>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 <strong>BloodSync</strong> | Lifesaving Blood Bank Management Platform</p>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const type = urlParams.get('type') || 'donor';
+        const status = urlParams.get('status') || 'success';
+        const msgParam = urlParams.get('msg');
+
+        const iconContainer = document.getElementById('iconContainer');
+        const resTitle = document.getElementById('resTitle');
+        const resMsg = document.getElementById('resMsg');
+        const resBadges = document.getElementById('resBadges');
+        const resActions = document.getElementById('resActions');
+
+        if (status === 'success') {
+          iconContainer.className = 'icon-circle icon-success';
+          resTitle.className = 'response-title success';
+
+          if (type === 'donor') {
+            iconContainer.innerHTML = '🩸';
+            resTitle.innerText = 'Registration Successful!';
+            resMsg.innerText = 'Thank you for registering as a volunteer blood donor. Your details have been logged in our central registry to save lives in emergency situations!';
+            resBadges.innerHTML = `
+              <span class="badge badge-success">✓ Registered Hero Donor</span>
+              <span class="badge badge-info">❤️ 24/7 Emergency Dispatch</span>
+            `;
+            resActions.innerHTML = `
+              <a href="Home.html" class="btn">Return to Home 🏠</a>
+              <a href="donor_register.html" class="btn btn-secondary">Register Another 🩸</a>
+            `;
+          } else if (type === 'hospital') {
+            iconContainer.innerHTML = '🏥';
+            resTitle.innerText = 'Request Submitted!';
+            resMsg.innerText = 'Your hospital blood request has been logged successfully. Our admin team will review and process the required units shortly.';
+            resBadges.innerHTML = `
+              <span class="badge badge-success">✓ Request Dispatched</span>
+              <span class="badge badge-warning">⏳ Pending Verification</span>
+            `;
+            resActions.innerHTML = `
+              <a href="Home.html" class="btn">Return to Home 🏠</a>
+              <a href="hospital_request.html" class="btn btn-secondary">Submit Another Request 🏥</a>
+            `;
+          }
+        } else {
+          // Failed or Error
+          iconContainer.className = 'icon-circle icon-error';
+          iconContainer.innerHTML = '⚠️';
+          resTitle.className = 'response-title error';
+          resTitle.innerText = type === 'login' ? 'Login Failed' : 'Submission Error';
+
+          if (type === 'login') {
+            resMsg.innerText = 'Invalid admin credentials entered. Please check your email and password.';
+            resBadges.innerHTML = `<span class="badge badge-danger">🔒 Access Denied</span>`;
+            resActions.innerHTML = `
+              <a href="admin/admin_login.html" class="btn">Try Again 🔄</a>
+              <a href="Home.html" class="btn btn-secondary">Go to Home 🏠</a>
+            `;
+          } else {
+            resMsg.innerText = msgParam ? msgParam : 'Something went wrong while processing your request. Please check your data and try again.';
+            resBadges.innerHTML = `<span class="badge badge-danger">✖ Submission Failed</span>`;
+            resActions.innerHTML = `
+              <a href="${type === 'hospital' ? 'hospital_request.html' : 'donor_register.html'}" class="btn">Try Again 🔄</a>
+              <a href="Home.html" class="btn btn-secondary">Return to Home 🏠</a>
+            `;
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

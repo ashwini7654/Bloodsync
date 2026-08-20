@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | BloodSync</title>
+    <link rel="stylesheet" href="../../css/style.css" />
+  </head>
+  <body>
+    <header>
+      <a href="../Home.html" class="brand-container">
+        <div class="brand-icon">🩸</div>
+        <h1>BloodSync Admin</h1>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="admin_dashboard.html" style="background: rgba(255,255,255,0.15);">Dashboard</a></li>
+          <li><a href="manage_donors.html">Manage Donors</a></li>
+          <li><a href="manage_request.html">Blood Requests</a></li>
+          <li><a href="blood_stock.html">Blood Stock</a></li>
+          <li><a href="../Home.html" class="nav-btn">Logout</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="dashboard-container">
+      <div class="content-header">
+        <div>
+          <h2>System Overview</h2>
+          <p style="color: var(--text-muted);">Real-time metrics for blood donations, emergency requests, and total stock.</p>
+        </div>
+      </div>
+
+      <section class="dashboard">
+        <div class="card">
+          <h3>Total Registered Donors</h3>
+          <p id="total_donors">...</p>
+        </div>
+        <div class="card">
+          <h3>Pending Blood Requests</h3>
+          <p id="blood_requests">...</p>
+        </div>
+        <div class="card">
+          <h3>Blood Stock Available</h3>
+          <p id="stock_available">...</p>
+        </div>
+      </section>
+
+      <div class="table-wrapper" style="padding: 40px; text-align: center;">
+        <h3 style="font-size: 1.3rem; margin-bottom: 12px;">Quick Management Links</h3>
+        <p style="color: var(--text-muted); margin-bottom: 24px;">Navigate to specific management portals below:</p>
+        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+          <a href="manage_donors.html" class="btn">View Donors List 👥</a>
+          <a href="manage_request.html" class="btn btn-secondary">Review Requests 📑</a>
+          <a href="blood_stock.html" class="btn btn-secondary">Check Inventory 🧪</a>
+        </div>
+      </div>
+    </div>
+
+    <script src="../../javascript/admin_dashboard.js"></script>
+    <footer>
+      <p>&copy; 2026 <strong>BloodSync</strong> | Lifesaving Blood Bank Management Platform</p>
+    </footer>
+  </body>
+</html>

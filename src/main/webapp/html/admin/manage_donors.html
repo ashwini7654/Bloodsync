@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Donors | BloodSync</title>
+<link rel="stylesheet" href="../../css/style.css" />
+</head>
+<body>
+    <header>
+        <a href="../Home.html" class="brand-container">
+          <div class="brand-icon">🩸</div>
+          <h1>BloodSync Admin</h1>
+        </a>
+        <nav>
+          <ul>
+            <li><a href="admin_dashboard.html">Dashboard</a></li>
+            <li><a href="manage_donors.html" style="background: rgba(255,255,255,0.15);">Manage Donors</a></li>
+            <li><a href="manage_request.html">Blood Requests</a></li>
+            <li><a href="blood_stock.html">Blood Stock</a></li>
+            <li><a href="../Home.html" class="nav-btn">Logout</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <section class="content">
+        <div class="content-header">
+          <div>
+            <h2>Registered Blood Donors</h2>
+            <p style="color: var(--text-muted);">View, edit units, or remove registered donor records.</p>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table id="donorTable">
+            <thead>
+              <tr>
+                <th>Donor ID</th>
+                <th>Full Name</th>
+                <th>Blood Type</th>
+                <th>City</th>
+                <th>Contact</th>
+                <th>Blood Units</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="donorTableBody">
+              <!-- Donor data populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <script src="../../javascript/manage_donors.js"></script>
+      <footer>
+        <p>&copy; 2026 <strong>BloodSync</strong> | Lifesaving Blood Bank Management Platform</p>
+      </footer>
+</body>
+</html>

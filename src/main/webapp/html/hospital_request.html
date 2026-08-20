@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Blood Request | BloodSync</title>
+<link rel="stylesheet" href="../css/style.css">
+<script src="../javascript/validation/hospital_request.js"></script>
+</head>
+<body>
+	<header>
+		<a href="Home.html" class="brand-container">
+			<div class="brand-icon">🩸</div>
+			<h1>BloodSync</h1>
+		</a>
+		<nav>
+			<ul>
+				<li><a href="Home.html">Home</a></li>
+				<li><a href="donor_register.html">Become a Donor</a></li>
+				<li><a href="admin/admin_login.html" class="nav-btn">Admin Portal</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<div class="form-wrapper">
+		<section class="form-container">
+			<div class="form-header">
+				<h2>Emergency Hospital Request</h2>
+				<p>Submit an emergency or routine request for blood units.</p>
+			</div>
+			<form action="../HospitalRequestServlet" method="post" onsubmit="return validateForm()">
+				<div class="form-group">
+					<label for="hospital_name">Hospital Name</label>
+					<input type="text" name="hospital_name" id="hospital_name" placeholder="City General Hospital" required />
+				</div>
+
+				<div class="form-group">
+					<label for="blood_type">Required Blood Type</label>
+					<select name="blood_type" id="blood_type" required>
+						<option value="" disabled selected>Select Blood Group</option>
+						<option value="A+">A+</option>
+						<option value="A-">A-</option>
+						<option value="B+">B+</option>
+						<option value="B-">B-</option>
+						<option value="AB+">AB+</option>
+						<option value="AB-">AB-</option>
+						<option value="O+">O+</option>
+						<option value="O-">O-</option>
+					</select>
+				</div>
+
+				<div class="form-group">
+					<label for="blood_units">Blood Units Needed</label>
+					<input type="number" name="blood_units" id="blood_units" min="1" max="50" placeholder="e.g. 5" required />
+				</div>
+
+				<div class="form-group">
+					<label for="urgency_level">Urgency Level</label>
+					<select name="urgency_level" id="urgency_level" required>
+						<option value="Low">Low (Routine)</option>
+						<option value="Medium" selected>Medium (Standard)</option>
+						<option value="High">High (Emergency)</option>
+					</select>
+				</div>
+
+				<div class="form-group">
+					<label for="email">Contact Email</label>
+					<input type="email" name="email" id="email" placeholder="hospital@medical.org" required />
+				</div>
+
+				<div class="form-btn-group">
+					<button type="submit">Submit Request 🏥</button>
+					<button type="reset">Reset</button>
+				</div>
+			</form>
+		</section>
+	</div>
+
+	<footer>
+		<p>&copy; 2026 <strong>BloodSync</strong> | Lifesaving Blood Bank Management Platform</p>
+	</footer>
+</body>
+</html>

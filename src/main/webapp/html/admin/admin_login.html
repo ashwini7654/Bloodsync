@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Portal Login | BloodSync</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header>
+	<a href="../Home.html" class="brand-container">
+		<div class="brand-icon">🩸</div>
+		<h1>BloodSync</h1>
+	</a>
+	<nav>
+		<ul>
+			<li><a href="../Home.html">Home</a></li>
+			<li><a href="../donor_register.html">Become a Donor</a></li>
+			<li><a href="../hospital_request.html">Request Blood</a></li>
+		</ul>
+	</nav>
+</header>
+
+<div class="form-wrapper">
+    <section class="form-container">
+        <div class="form-header">
+            <h2>Admin Portal Access</h2>
+            <p>Secure login for blood bank administrators.</p>
+        </div>
+        <form action="../../AdminLoginServlet" method="post">
+            <div class="form-group">
+                <label for="email">Admin Email</label>
+                <input type="email" id="email" name="email" placeholder="admin@gmail.com" required />
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="••••••••" required />
+            </div>
+
+            <div class="form-btn-group">
+                <button type="submit">Log In to Dashboard 🔒</button>
+            </div>
+        </form>
+    </section>
+</div>
+
+<footer>
+    <p>&copy; 2026 <strong>BloodSync</strong> | Lifesaving Blood Bank Management Platform</p>
+</footer>
+</body>
+</html>

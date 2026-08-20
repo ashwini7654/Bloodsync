@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register as a Donor | BloodSync</title>
+<link rel="stylesheet" href="../css/style.css">
+<script src="../javascript/validation/donor_register.js"></script>
+</head>
+<body>
+	<header>
+		<a href="Home.html" class="brand-container">
+			<div class="brand-icon">🩸</div>
+			<h1>BloodSync</h1>
+		</a>
+		<nav>
+			<ul>
+				<li><a href="Home.html">Home</a></li>
+				<li><a href="hospital_request.html">Request Blood</a></li>
+				<li><a href="admin/admin_login.html" class="nav-btn">Admin Portal</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<div class="form-wrapper">
+		<section class="form-container">
+			<div class="form-header">
+				<h2>Become a Donor</h2>
+				<p>Fill out your details to join our life-saving donor registry.</p>
+			</div>
+			<form action="../DonorRegisterServlet" method="post" onsubmit="return validateForm()">
+				<div class="form-group">
+					<label for="name">Full Name</label>
+					<input type="text" name="name" id="name" placeholder="John Doe" required />
+				</div>
+
+				<div class="form-group">
+					<label for="blood_type">Blood Type</label>
+					<select name="blood_type" id="blood_type" required>
+						<option value="" disabled selected>Select Blood Group</option>
+						<option value="A+">A+</option>
+						<option value="A-">A-</option>
+						<option value="B+">B+</option>
+						<option value="B-">B-</option>
+						<option value="AB+">AB+</option>
+						<option value="AB-">AB-</option>
+						<option value="O+">O+</option>
+						<option value="O-">O-</option>
+					</select>
+				</div>
+
+				<div class="form-group">
+					<label for="city">City</label>
+					<input type="text" name="city" id="city" placeholder="e.g. New York, Mumbai" required />
+				</div>
+
+				<div class="form-group">
+					<label for="contact_number">Contact Number (WhatsApp)</label>
+					<input type="text" name="contact" id="contact_number" placeholder="+1 555-0199" required />
+				</div>
+
+				<div class="form-group">
+					<label for="email">Email Address</label>
+					<input type="email" name="email" id="email" placeholder="donor@example.com" required />
+				</div>
+
+				<div class="form-btn-group">
+					<button type="submit">Register as Donor 🩸</button>
+					<button type="reset">Reset</button>
+				</div>
+			</form>
+		</section>
+	</div>
+
+	<footer>
+		<p>&copy; 2026 <strong>BloodSync</strong> | Lifesaving Blood Bank Management Platform</p>
+	</footer>
+</body>
+</html>
